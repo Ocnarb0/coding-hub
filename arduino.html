@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arduino Basics · Coding Hub</title>
+  <meta name="description" content="Arduino C and C++ basics for Grade 8 and 9: LEDs, buttons, analog pins, PWM, and an ultrasonic sensor.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="track-arduino">
+  <header class="site-header">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Coding Hub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="p5js.html">p5.js</a>
+        <a href="arduino.html" aria-current="page">Arduino</a>
+        <a href="python.html">Python</a>
+        <a href="makecode-mario.html">Mario Game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap" tabindex="-1">
+    <header class="page-hero">
+      <p class="eyebrow">Track 2 · C / C++</p>
+      <h1>Arduino basics</h1>
+      <p class="lede">These sketches are written for an Arduino Uno. Copy one into the <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer">Arduino IDE</a> or the <a href="https://app.arduino.cc" target="_blank" rel="noopener noreferrer">Arduino Web Editor</a>, choose your board and port, then click Upload.</p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <a href="#shape">setup and loop</a>
+        <a href="#blink">Blink an LED</a>
+        <a href="#serial">Serial Monitor</a>
+        <a href="#variables">Variables</a>
+        <a href="#button">Pushbutton</a>
+        <a href="#pot">Potentiometer</a>
+        <a href="#light">Photoresistor</a>
+        <a href="#loops">Loops</a>
+        <a href="#distance">Distance sensor</a>
+        <a href="#challenge">Challenge</a>
+      </nav>
+
+      <div class="lessons">
+        <section class="lesson" id="shape">
+          <p class="kicker">01</p>
+          <h2>setup() and loop()</h2>
+          <p>Every Arduino program has two functions. <code>setup()</code> runs once, when the board turns on or you press reset. <code>loop()</code> runs again and again, forever. That is the same idea as <code>setup</code> and <code>draw</code> in p5.js.</p>
+          <aside class="callout warn">
+            <p class="callout-title">Before you rewire</p>
+            <p>Unplug the USB cable before you move wires. Always put a resistor in series with an LED (220Ω is a good start). Never connect 5V straight to GND.</p>
+          </aside>
+          <div class="panel">
+            <h3>Parts for this track</h3>
+            <ul>
+              <li>Arduino Uno and a USB cable</li>
+              <li>Breadboard and jumper wires</li>
+              <li>1 LED and a 220Ω resistor</li>
+              <li>1 pushbutton</li>
+              <li>1 potentiometer (10kΩ is typical)</li>
+              <li>1 photoresistor and a 10kΩ resistor</li>
+              <li>1 HC-SR04 ultrasonic distance sensor</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="lesson" id="blink">
+          <p class="kicker">02</p>
+          <h2>Blink an LED</h2>
+          <p><code>pinMode</code> tells a pin whether it is an <code>OUTPUT</code> (the Arduino sends a signal) or an <code>INPUT</code> (the Arduino listens). <code>digitalWrite</code> sets an output pin to <code>HIGH</code> (on, about 5V) or <code>LOW</code> (off, 0V). <code>delay</code> waits, in milliseconds. 500 means half a second.</p>
+          <p>Pin 13 has a tiny LED already soldered on most Uno boards. Upload this sketch before you add any wires. The onboard LED should blink.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(ledPin, HIGH);
+  delay(500);
+  digitalWrite(ledPin, LOW);
+  delay(500);
+}</code></pre>
+          </div>
+          <h3>Add your own LED</h3>
+          <p>Current must pass through a resistor, then the LED, then back to ground. The LED's <strong>long leg</strong> is positive and faces the pin. The short leg faces GND.</p>
+          <div class="beads" aria-hidden="true">
+            <span class="bead">D13</span>
+            <span class="wire-line"></span>
+            <span class="bead alt">220Ω resistor</span>
+            <span class="wire-line"></span>
+            <span class="bead warn">LED long leg</span>
+            <span class="wire-line"></span>
+            <span class="bead">LED short leg</span>
+            <span class="wire-line"></span>
+            <span class="bead">GND</span>
+          </div>
+          <svg viewBox="0 0 520 140" role="img" aria-label="LED polarity diagram. The long leg connects toward the pin. The short leg connects toward ground.">
+            <rect x="1" y="1" width="518" height="138" rx="16" fill="#fffdf8" stroke="#e4d5c0"/>
+            <text x="24" y="36" fill="#17233a" font-family="Nunito, sans-serif" font-size="16" font-weight="700">long leg · positive</text>
+            <line x1="40" y1="70" x2="180" y2="70" stroke="#17233a" stroke-width="3"/>
+            <polygon points="180,70 210,55 210,85" fill="#e25b45"/>
+            <line x1="210" y1="55" x2="210" y2="85" stroke="#17233a" stroke-width="3"/>
+            <line x1="210" y1="70" x2="300" y2="70" stroke="#17233a" stroke-width="3"/>
+            <text x="320" y="36" fill="#17233a" font-family="Nunito, sans-serif" font-size="16" font-weight="700">short leg · toward GND</text>
+            <line x1="330" y1="78" x2="470" y2="78" stroke="#17233a" stroke-width="3"/>
+            <line x1="400" y1="62" x2="400" y2="94" stroke="#17233a" stroke-width="3"/>
+          </svg>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>From</th><th>To</th></tr></thead>
+              <tbody>
+                <tr><td>Arduino pin 13</td><td>One side of the 220Ω resistor</td></tr>
+                <tr><td>Other side of the resistor</td><td>LED long leg</td></tr>
+                <tr><td>LED short leg</td><td>Arduino GND</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="callout tip">
+            <p class="callout-title">If the LED stays dark</p>
+            <p>Turn the LED around. Check that the sketch uploaded (the board resets when it does). Confirm the port in the Tools menu matches your cable.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="serial">
+          <p class="kicker">03</p>
+          <h2>Serial Monitor</h2>
+          <p>The board can send text back to your computer. Start the connection in <code>setup</code> with <code>Serial.begin(9600)</code>. Open <strong>Tools → Serial Monitor</strong> and set the speed in the corner to <strong>9600 baud</strong>. Those two numbers must match.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">int ticks = 0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  ticks = ticks + 1;
+  Serial.print("Hello, tick ");
+  Serial.println(ticks);
+  delay(1000);
+}</code></pre>
+          </div>
+          <p><code>Serial.print</code> stays on the same line. <code>Serial.println</code> adds a new line at the end.</p>
+        </section>
+
+        <section class="lesson" id="variables">
+          <p class="kicker">04</p>
+          <h2>Variables</h2>
+          <p>Arduino C asks you to name the kind of value. <code>int</code> is a whole number. <code>float</code> is a number with a decimal. <code>bool</code> is <code>true</code> or <code>false</code>. <code>const</code> means you do not plan to change it.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">const int ledPin = 13;
+int blinks = 0;
+float seconds = 0.5;
+bool lightIsOn = false;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  lightIsOn = true;
+  digitalWrite(ledPin, HIGH);
+  delay(seconds * 1000);
+  lightIsOn = false;
+  digitalWrite(ledPin, LOW);
+  delay(500);
+  blinks = blinks + 1;
+  Serial.println(blinks);
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="button">
+          <p class="kicker">05</p>
+          <h2>A pushbutton</h2>
+          <p><code>digitalRead</code> checks a pin and returns <code>HIGH</code> or <code>LOW</code>. <code>INPUT_PULLUP</code> turns on a resistor inside the chip that gently pulls the pin HIGH. You only need the button between the pin and GND. When the button is pressed, the pin reads <code>LOW</code>.</p>
+          <div class="beads" aria-hidden="true">
+            <span class="bead">D2</span>
+            <span class="wire-line"></span>
+            <span class="bead alt">Pushbutton</span>
+            <span class="wire-line"></span>
+            <span class="bead">GND</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>From</th><th>To</th></tr></thead>
+              <tbody>
+                <tr><td>Arduino pin 2</td><td>One side of the button</td></tr>
+                <tr><td>Other side of the button</td><td>Arduino GND</td></tr>
+                <tr><td>LED</td><td>Same wiring as the blink sketch, on pin 13</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">const int ledPin = 13;
+const int buttonPin = 2;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  pinMode(buttonPin, INPUT_PULLUP);
+}
+
+void loop() {
+  int pressed = digitalRead(buttonPin);
+
+  // INPUT_PULLUP reads LOW while the button connects the pin to GND.
+  if (pressed == LOW) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="pot">
+          <p class="kicker">06</p>
+          <h2>Potentiometer and PWM</h2>
+          <p>Analog pins measure a voltage. <code>analogRead</code> returns a whole number from <strong>0 to 1023</strong>. A potentiometer is a dial that slides that voltage between 0V and 5V.</p>
+          <p><code>analogWrite</code> is not a true analog voltage. It is PWM: the pin flips on and off very fast. The argument is <strong>0 to 255</strong>. 0 is always off, 255 is always on, and 128 is on about half the time, so an LED looks dim. On an Uno, PWM works on pins with a tilde (~) printed beside them: 3, 5, 6, 9, 10, and 11. Pin 13 cannot fade.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Potentiometer leg</th><th>Connects to</th></tr></thead>
+              <tbody>
+                <tr><td>One outer leg</td><td>5V</td></tr>
+                <tr><td>Other outer leg</td><td>GND</td></tr>
+                <tr><td>Middle leg (the wiper)</td><td>A0</td></tr>
+                <tr><td>LED + 220Ω resistor</td><td>Pin 9, then GND, same idea as blink</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">const int potPin = A0;
+const int ledPin = 9;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int reading = analogRead(potPin);
+  // Stretch 0..1023 onto the PWM range 0..255.
+  int brightness = map(reading, 0, 1023, 0, 255);
+  analogWrite(ledPin, brightness);
+
+  Serial.print("Reading: ");
+  Serial.print(reading);
+  Serial.print("  brightness: ");
+  Serial.println(brightness);
+  delay(50);
+}</code></pre>
+          </div>
+          <p><code>map(value, fromLow, fromHigh, toLow, toHigh)</code> rescales a number. Turning the dial should dim and brighten the LED, and the Serial Monitor should show both numbers.</p>
+        </section>
+
+        <section class="lesson" id="light">
+          <p class="kicker">07</p>
+          <h2>Photoresistor night-light</h2>
+          <p>A photoresistor changes resistance as the room gets brighter or darker. Pair it with a fixed 10kΩ resistor so the Arduino can read a voltage. This is a voltage divider: 5V, then the sensor, then the analog pin, then the fixed resistor, then GND.</p>
+          <div class="beads" aria-hidden="true">
+            <span class="bead">5V</span>
+            <span class="wire-line"></span>
+            <span class="bead alt">Photoresistor</span>
+            <span class="wire-line"></span>
+            <span class="bead warn">A0</span>
+            <span class="wire-line"></span>
+            <span class="bead alt">10kΩ</span>
+            <span class="wire-line"></span>
+            <span class="bead">GND</span>
+          </div>
+          <p>Cover the sensor and watch the number drop or climb. Use that number in an <code>if</code>. The threshold below is a starting guess. Change it until the LED turns on in the light level you care about.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">const int lightPin = A0;
+const int ledPin = 9;
+int threshold = 400;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int light = analogRead(lightPin);
+  Serial.println(light);
+
+  if (light &lt; threshold) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  delay(50);
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="loops">
+          <p class="kicker">08</p>
+          <h2>for and while</h2>
+          <p>A <code>for</code> loop is useful when you know how many times to repeat. This sketch blinks three quick times, then rests for one second, then does it again. <code>i++</code> means <code>i = i + 1</code>.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">const int ledPin = 13;
+
+void setup() {
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  for (int i = 0; i &lt; 3; i++) {
+    digitalWrite(ledPin, HIGH);
+    delay(150);
+    digitalWrite(ledPin, LOW);
+    delay(150);
+  }
+  delay(1000);
+}</code></pre>
+          </div>
+          <p>A <code>while</code> loop repeats as long as a test stays true. This version counts down on the Serial Monitor. If you forget to change <code>n</code>, the loop never ends and <code>loop()</code> cannot continue.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int n = 3;
+  while (n &gt; 0) {
+    Serial.println(n);
+    n = n - 1;
+    delay(300);
+  }
+  Serial.println("go");
+  delay(1000);
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="distance">
+          <p class="kicker">09</p>
+          <h2>HC-SR04 distance sensor</h2>
+          <p>The ultrasonic sensor sends a chirp and listens for the echo. Your code starts the chirp on the <strong>Trig</strong> pin, then <code>pulseIn</code> measures how long the <strong>Echo</strong> pin stays HIGH. Sound travels about 0.034 centimeters per microsecond. Divide by 2 because the sound goes to the object and back.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>HC-SR04 pin</th><th>Arduino Uno</th></tr></thead>
+              <tbody>
+                <tr><td>VCC</td><td>5V</td></tr>
+                <tr><td>GND</td><td>GND</td></tr>
+                <tr><td>Trig</td><td>Pin 8</td></tr>
+                <tr><td>Echo</td><td>Pin 7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Point the sensor at an empty space, not at the table right in front of it. The LED turns on when something is closer than 15 cm.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Arduino</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="cpp">const int trigPin = 8;
+const int echoPin = 7;
+const int ledPin = 13;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH);
+  int distance = duration * 0.034 / 2;
+
+  Serial.print("Distance cm: ");
+  Serial.println(distance);
+
+  if (distance &gt; 0 &amp;&amp; distance &lt; 15) {
+    digitalWrite(ledPin, HIGH);
+  } else {
+    digitalWrite(ledPin, LOW);
+  }
+  delay(100);
+}</code></pre>
+          </div>
+          <aside class="callout note">
+            <p class="callout-title">Reading 0</p>
+            <p>A 0 often means the echo did not come back in time. Check the Trig and Echo wires, then aim at a flat surface about a hand's length away.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="challenge">
+          <p class="kicker">10</p>
+          <h2>Challenge: near, ok, far</h2>
+          <p>Keep the HC-SR04 wiring. Change the <code>loop</code> so the Serial Monitor prints one word:</p>
+          <ul>
+            <li><strong>near</strong> when the distance is greater than 0 and less than 15</li>
+            <li><strong>ok</strong> when it is from 15 up to 40</li>
+            <li><strong>far</strong> otherwise</li>
+          </ul>
+          <p>Use <code>if</code>, <code>else if</code>, and <code>else</code>. You already have every piece in the sketches above.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Upload these sketches from the Arduino IDE. The Serial Monitor speed is 9600 baud.</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="p5js.html">p5.js</a>
+        <a href="arduino.html">Arduino</a>
+        <a href="python.html">Python</a>
+        <a href="makecode-mario.html">Mario Game</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

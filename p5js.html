@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>p5.js Basics · Coding Hub</title>
+  <meta name="description" content="p5.js and JavaScript basics for Grade 8 and 9, with live sketches and an edit-and-run sandbox.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="track-p5">
+  <header class="site-header">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Coding Hub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="p5js.html" aria-current="page">p5.js</a>
+        <a href="arduino.html">Arduino</a>
+        <a href="python.html">Python</a>
+        <a href="makecode-mario.html">Mario Game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap" tabindex="-1">
+    <header class="page-hero">
+      <p class="eyebrow">Track 1 · JavaScript</p>
+      <h1>p5.js basics</h1>
+      <p class="lede">p5.js is a JavaScript library for drawing. The sketches below are running live. Change the code in the sandbox at the bottom, or paste it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener noreferrer">p5.js Web Editor</a>.</p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <a href="#setup">setup and draw</a>
+        <a href="#coordinates">Coordinates</a>
+        <a href="#shapes">Shapes and color</a>
+        <a href="#variables">Variables</a>
+        <a href="#conditionals">Decisions</a>
+        <a href="#loops">Loops</a>
+        <a href="#interaction">Keys and mouse</a>
+        <a href="#animation">Animation</a>
+        <a href="#many">Many objects</a>
+        <a href="#sandbox">Try it</a>
+      </nav>
+
+      <div class="lessons">
+        <section class="lesson" id="setup">
+          <p class="kicker">01</p>
+          <h2>setup() and draw()</h2>
+          <p><code>setup()</code> runs one time, when the sketch starts. That is where you create the canvas. <code>draw()</code> runs over and over, about 60 times a second, which is why things can move.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">Watch the counter</span></div>
+            <div id="demo-loop" class="sketch-host" data-label="A pulsing circle and a counter that shows how many times draw has run."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">function setup() {
+  createCanvas(400, 280);
+}
+
+function draw() {
+  background(20, 32, 51);
+  let pulse = 40 + sin(frameCount * 0.08) * 22;
+  noStroke();
+  fill(226, 91, 69);
+  circle(140, 160, pulse);
+  fill(255);
+  textSize(18);
+  text("draw() has run " + frameCount + " times", 24, 40);
+}</code></pre>
+          </div>
+          <aside class="callout tip">
+            <p class="callout-title">Try this</p>
+            <p>Change <code>226, 91, 69</code> to <code>80, 180, 230</code>. Those three numbers are red, green, and blue, each from 0 to 255.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="coordinates">
+          <p class="kicker">02</p>
+          <h2>The coordinate system</h2>
+          <p>The canvas is a grid of pixels. <code>x</code> starts at 0 on the left and grows to the right. <code>y</code> starts at 0 at the <strong>top</strong> and grows downward. That surprises a lot of people the first time.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">Move your mouse</span></div>
+            <div id="demo-grid" class="sketch-host" data-label="A grid. Moving the mouse shows the x and y position."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">function setup() {
+  createCanvas(400, 280);
+}
+
+function draw() {
+  background(255, 250, 242);
+  stroke(226, 91, 69);
+  line(mouseX, 0, mouseX, height);
+  line(0, mouseY, width, mouseY);
+  noStroke();
+  fill(23, 35, 58);
+  text("x: " + mouseX + "   y: " + mouseY, 12, 24);
+}</code></pre>
+          </div>
+          <p><code>mouseX</code> and <code>mouseY</code> are the pointer position. <code>width</code> and <code>height</code> are the canvas size.</p>
+        </section>
+
+        <section class="lesson" id="shapes">
+          <p class="kicker">03</p>
+          <h2>Shapes and colors</h2>
+          <p>Call <code>fill()</code> before a shape to set its inside color. <code>stroke()</code> sets the outline. <code>noStroke()</code> turns the outline off. Shapes are drawn in the order you write them, so later shapes sit on top.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">Slide left and right</span></div>
+            <div id="demo-shapes" class="sketch-host" data-label="A house and a sun. The sky color follows the mouse."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">function setup() {
+  createCanvas(400, 280);
+}
+
+function draw() {
+  background(120, 190, 220);
+  noStroke();
+  fill(245, 196, 80);
+  circle(mouseX, 54, 48);
+
+  fill(92, 168, 96);
+  rect(0, 210, width, 70);
+
+  fill(232, 214, 184);
+  rect(70, 120, 120, 90);
+
+  fill(196, 92, 74);
+  triangle(60, 120, 130, 62, 200, 120);
+
+  fill(80, 120, 150);
+  rect(88, 148, 28, 28);
+  ellipse(154, 184, 28, 52);
+}</code></pre>
+          </div>
+          <p><code>rect(x, y, w, h)</code> draws from the top-left corner. <code>circle(x, y, d)</code> uses a center and a diameter. <code>ellipse(x, y, w, h)</code> is a stretched circle. <code>triangle</code> takes three points. <code>line(x1, y1, x2, y2)</code> connects two points.</p>
+        </section>
+
+        <section class="lesson" id="variables">
+          <p class="kicker">04</p>
+          <h2>Variables</h2>
+          <p>A variable is a named spot that holds a value. <code>let x = 20;</code> creates <code>x</code> and stores 20. Later, <code>x = x + 2</code> replaces that value. Names use letters and numbers, and they cannot start with a number.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">The dot keeps its own x</span></div>
+            <div id="demo-variable" class="sketch-host" data-label="A dot moving to the right. Its x variable increases every frame."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">let x = 20;
+
+function setup() {
+  createCanvas(400, 200);
+}
+
+function draw() {
+  background(20, 32, 51);
+  noStroke();
+  fill(26, 164, 156);
+  circle(x, height / 2, 36);
+  x = x + 2;
+  if (x &gt; width + 20) {
+    x = -20;
+  }
+  fill(255);
+  text("x is " + x, 16, 32);
+}</code></pre>
+          </div>
+          <p>Put <code>let</code> lines <strong>outside</strong> of <code>setup</code> and <code>draw</code> when the value should be remembered. If you write <code>let x = 20</code> inside <code>draw</code>, it starts over every frame and nothing travels.</p>
+        </section>
+
+        <section class="lesson" id="conditionals">
+          <p class="kicker">05</p>
+          <h2>Conditionals</h2>
+          <p><code>if</code> runs code only when a test is true. <code>else</code> runs when that test is false. Comparisons you will use a lot: <code>&lt;</code>, <code>&gt;</code>, <code>==</code> (equal), and <code>&gt;=</code> (greater or equal).</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">Cross the middle</span></div>
+            <div id="demo-if" class="sketch-host" data-label="The background changes when the mouse crosses the middle."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">function setup() {
+  createCanvas(400, 220);
+}
+
+function draw() {
+  if (mouseX &lt; width / 2) {
+    background(226, 91, 69);
+    fill(255);
+    text("the test is true", 16, 36);
+  } else {
+    background(14, 124, 120);
+    fill(255);
+    text("the test is false", 16, 36);
+  }
+  fill(255, 236, 120);
+  noStroke();
+  circle(mouseX, 140, 40);
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="loops">
+          <p class="kicker">06</p>
+          <h2>Loops</h2>
+          <p>A <code>for</code> loop repeats code a set number of times. The line <code>for (let i = 0; i &lt; 8; i++)</code> means: start <code>i</code> at 0, keep going while <code>i</code> is less than 8, and add 1 after each pass. <code>i++</code> is a short way to write <code>i = i + 1</code>.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">Move the mouse to resize</span></div>
+            <div id="demo-loops" class="sketch-host" data-label="Eight balloons drawn by a loop. Mouse position changes their size."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">function setup() {
+  createCanvas(400, 220);
+}
+
+function draw() {
+  background(255, 250, 242);
+  let size = map(mouseX, 0, width, 12, 46);
+  noStroke();
+  for (let i = 0; i &lt; 8; i++) {
+    let x = 36 + i * 45;
+    if (i % 2 == 0) {
+      fill(226, 91, 69);
+    } else {
+      fill(14, 124, 120);
+    }
+    circle(x, 120, size);
+  }
+}</code></pre>
+          </div>
+          <p><code>i % 2</code> is the remainder after dividing by 2. It is 0 for even numbers, so every other balloon changes color. <code>map</code> converts the mouse position into a size between 12 and 46.</p>
+        </section>
+
+        <section class="lesson" id="interaction">
+          <p class="kicker">07</p>
+          <h2>Keyboard and mouse</h2>
+          <p><code>mouseX</code> and <code>mouseY</code> update by themselves. <code>mousePressed()</code> runs once when the button goes down. <code>keyIsDown()</code> is for holding a key. Arrow keys have names: <code>LEFT_ARROW</code>, <code>RIGHT_ARROW</code>, <code>UP_ARROW</code>, and <code>DOWN_ARROW</code>.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">Click it, then press arrows</span></div>
+            <div id="demo-keys" class="sketch-host" data-label="A square you can move with the arrow keys. Click or press space to change its color."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">let x = 80;
+let y = 140;
+let colorIndex = 0;
+
+function setup() {
+  createCanvas(400, 240);
+}
+
+function draw() {
+  if (keyIsDown(LEFT_ARROW)) x = x - 4;
+  if (keyIsDown(RIGHT_ARROW)) x = x + 4;
+  if (keyIsDown(UP_ARROW)) y = y - 4;
+  if (keyIsDown(DOWN_ARROW)) y = y + 4;
+
+  background(20, 32, 51);
+  noStroke();
+  if (colorIndex == 0) fill(226, 91, 69);
+  if (colorIndex == 1) fill(245, 196, 80);
+  if (colorIndex == 2) fill(26, 164, 156);
+  rect(x, y, 36, 36, 8);
+}
+
+function mousePressed() {
+  colorIndex = colorIndex + 1;
+  if (colorIndex &gt; 2) colorIndex = 0;
+}</code></pre>
+          </div>
+          <aside class="callout note">
+            <p class="callout-title">On this page</p>
+            <p>Click the sketch first so the arrow keys move the square instead of scrolling the page. In the full p5 editor, the keys work as soon as you click the canvas.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="animation">
+          <p class="kicker">08</p>
+          <h2>Animation</h2>
+          <p>Animation is a variable that changes inside <code>draw</code>, plus a picture that uses that variable. Give the ball a speed, add the speed to the position, and reverse the speed when it hits an edge.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">It bounces on its own</span></div>
+            <div id="demo-bounce" class="sketch-host" data-label="A ball bouncing around the canvas."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">let x = 60;
+let y = 80;
+let vx = 3;
+let vy = 2;
+
+function setup() {
+  createCanvas(400, 240);
+}
+
+function draw() {
+  background(20, 32, 51);
+  x = x + vx;
+  y = y + vy;
+  if (x &lt; 18 || x &gt; width - 18) {
+    vx = vx * -1;
+  }
+  if (y &lt; 18 || y &gt; height - 18) {
+    vy = vy * -1;
+  }
+  noStroke();
+  fill(245, 196, 80);
+  circle(x, y, 36);
+}</code></pre>
+          </div>
+          <p><code>vx = vx * -1</code> flips the direction. If the speed was 3, it becomes -3, and the ball travels left.</p>
+        </section>
+
+        <section class="lesson" id="many">
+          <p class="kicker">09</p>
+          <h2>Many objects, fixed lists</h2>
+          <p>One star needs one <code>x</code>. Twenty stars need twenty x values. Store them in lists that stay the same size. <code>MAX_STARS</code> is that size. Slot 0 in every list belongs to the same star:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>i</th><th>starX</th><th>starY</th><th>starSpeed</th><th>starAlive</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>0</td><td>40</td><td>-10</td><td>3</td><td>true</td></tr>
+                <tr><td>1</td><td>120</td><td>-80</td><td>2</td><td>true</td></tr>
+                <tr><td>2</td><td>250</td><td>-40</td><td>4</td><td>false</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>These lists are a fixed size. Do not grow or shrink them. When a star is caught, set <code>starAlive[i] = false</code> and leave the slot in place. A later star can reuse a slot that is not alive. You do not need <code>.push()</code>, <code>.splice()</code>, or <code>.length</code> for this.</p>
+          <div class="demo-card">
+            <div class="demo-bar"><span>Live sketch</span><span class="demo-hint">Click the falling stars</span></div>
+            <div id="demo-stars" class="sketch-host" data-label="Falling stars. Click one to catch it. Catch them all and they return."></div>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">let MAX_STARS = 20;
+let starX = [];
+let starY = [];
+let starSpeed = [];
+let starAlive = [];
+let caught = 0;
+
+function setup() {
+  createCanvas(400, 280);
+  resetStars();
+}
+
+function resetStars() {
+  caught = 0;
+  for (let i = 0; i &lt; MAX_STARS; i++) {
+    starX[i] = random(width);
+    starY[i] = random(-280, 0);
+    starSpeed[i] = random(2, 5);
+    starAlive[i] = true;
+  }
+}
+
+function draw() {
+  background(20, 32, 51);
+  noStroke();
+  fill(255);
+  text("Caught: " + caught, 12, 24);
+
+  for (let i = 0; i &lt; MAX_STARS; i++) {
+    if (starAlive[i] == true) {
+      fill(245, 196, 80);
+      circle(starX[i], starY[i], 12);
+      starY[i] = starY[i] + starSpeed[i];
+      if (starY[i] &gt; height) {
+        starY[i] = 0;
+        starX[i] = random(width);
+      }
+    }
+  }
+}
+
+function mousePressed() {
+  for (let i = 0; i &lt; MAX_STARS; i++) {
+    if (starAlive[i] == true) {
+      let gap = dist(mouseX, mouseY, starX[i], starY[i]);
+      if (gap &lt; 14) {
+        starAlive[i] = false;
+        caught = caught + 1;
+      }
+    }
+  }
+  if (caught &gt;= MAX_STARS) {
+    resetStars();
+  }
+}</code></pre>
+          </div>
+          <p>The loop stops at <code>MAX_STARS</code>, the number you chose, not at a measured length of the list. Empty slots simply stay in the list with <code>starAlive</code> set to <code>false</code>.</p>
+        </section>
+
+        <section class="lesson" id="sandbox">
+          <p class="kicker">10</p>
+          <h2>Try it: edit and run</h2>
+          <p>This box runs your sketch in its own frame, so a mistake does not break the rest of the page. Press <strong>Run</strong> after each change. If the preview freezes, you probably wrote a loop that never ends. Press <strong>Reset</strong>.</p>
+          <div class="sandbox">
+            <div class="editor-wrap">
+              <div class="tool-row">
+                <button id="sandbox-run" class="mini-btn primary" type="button">Run</button>
+                <button id="sandbox-reset" class="mini-btn" type="button">Reset</button>
+                <button class="mini-btn" type="button" data-example="bounce">Bouncing ball</button>
+                <button class="mini-btn" type="button" data-example="stars">Falling stars</button>
+              </div>
+              <label class="sr-only" for="sandbox-code">Sketch code</label>
+              <textarea id="sandbox-code" spellcheck="false" autocomplete="off"></textarea>
+            </div>
+            <div class="preview-wrap">
+              <div class="tool-row"><span>Preview</span></div>
+              <div id="sandbox-slot">
+                <iframe id="sandbox-frame" class="sandbox-frame" title="p5.js sketch preview" sandbox="allow-scripts" src="sandbox-runner.html"></iframe>
+              </div>
+              <p id="sandbox-status" class="sandbox-status" role="status">Press Run to start the sketch.</p>
+            </div>
+          </div>
+          <aside class="callout tip">
+            <p class="callout-title">Mini challenge</p>
+            <p>Load Falling stars. Change <code>MAX_STARS</code> to 8. Then change the color inside the loop. The caught counter should still reach the new maximum and reset the sky.</p>
+          </aside>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Sketches use p5.js in the browser. Copy any example into the sandbox or the p5.js Web Editor.</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="p5js.html">p5.js</a>
+        <a href="arduino.html">Arduino</a>
+        <a href="python.html">Python</a>
+        <a href="makecode-mario.html">Mario Game</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    /* p5 listens for motion sensors and some browsers log an error when that is blocked. */
+    window.DeviceMotionEvent = undefined;
+    window.DeviceOrientationEvent = undefined;
+  </script>
+  <script src="js/vendor/p5.min.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/p5-demos.js"></script>
+  <script src="js/sandbox.js"></script>
+</body>
+</html>
