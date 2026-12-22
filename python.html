@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Basics · Coding Hub</title>
+  <meta name="description" content="Beginner Python for Grade 8 and 9, with copy-paste examples and practice exercises that hide the solution.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="track-python">
+  <header class="site-header">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Coding Hub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="p5js.html">p5.js</a>
+        <a href="arduino.html">Arduino</a>
+        <a href="python.html" aria-current="page">Python</a>
+        <a href="makecode-mario.html">Mario Game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap" tabindex="-1">
+    <header class="page-hero">
+      <p class="eyebrow">Track 3 · Python</p>
+      <h1>Python basics</h1>
+      <p class="lede">Python reads your file from top to bottom. Type these programs in <a href="https://thonny.org" target="_blank" rel="noopener noreferrer">Thonny</a> or IDLE, save the file, and press Run. Indent with four spaces. The exercises at the bottom stay closed until you ask for a hint.</p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <a href="#print">print</a>
+        <a href="#variables">Variables and types</a>
+        <a href="#input">input</a>
+        <a href="#decisions">if, elif, else</a>
+        <a href="#loops">for and while</a>
+        <a href="#lists">Lists</a>
+        <a href="#functions">Functions</a>
+        <a href="#practice">Practice</a>
+      </nav>
+
+      <div class="lessons">
+        <section class="lesson" id="print">
+          <p class="kicker">01</p>
+          <h2>print()</h2>
+          <p><code>print()</code> shows a value on the screen. Text goes in quotes. Numbers do not. A comma in <code>print</code> separates items and puts a space between them.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">print("Hello, coding lab")
+print(3 + 4)
+print("Lives:", 3)</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="variables">
+          <p class="kicker">02</p>
+          <h2>Variables and data types</h2>
+          <p>A variable is a name for a value. Python figures out the type from what you store. <code>str</code> is text, <code>int</code> is a whole number, <code>float</code> is a decimal, and <code>bool</code> is <code>True</code> or <code>False</code>. Those two words start with a capital letter.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">name = "Sam"
+lives = 3
+speed = 4.5
+jumping = True
+
+print(name)
+print(type(name))
+print(type(lives))
+print(type(speed))
+print(type(jumping))
+
+lives = lives - 1
+print("Lives left:", lives)</code></pre>
+          </div>
+          <p>The <code>+</code> sign joins text to text. It does not join text to a number. Use a comma in <code>print</code>, or turn the number into text with <code>str()</code>.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">player = "Ada"
+score = 12
+print(player + " has " + str(score) + " points")</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="input">
+          <p class="kicker">03</p>
+          <h2>input()</h2>
+          <p><code>input()</code> waits for the keyboard and always gives you text, even if the person types a number. Wrap it in <code>int()</code> or <code>float()</code> when you need to do math. If someone types <code>ten</code> into <code>int()</code>, Python stops with an error. That is expected until you add a check later.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">name = input("What is your name? ")
+print("Hello, " + name + "!")
+
+age = int(input("How old are you? "))
+print("Next year you will be", age + 1)</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="decisions">
+          <p class="kicker">04</p>
+          <h2>if, elif, and else</h2>
+          <p>An <code>if</code> runs its indented lines only when the test is true. <code>elif</code> tries another test when the earlier ones were false. <code>else</code> runs when nothing else did. The colon matters, and the next lines must be indented.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">temp = int(input("Temperature in F: "))
+
+if temp &lt;= 40:
+    print("Wear a heavy coat.")
+elif temp &lt;= 60:
+    print("Bring a jacket.")
+else:
+    print("A t-shirt is fine.")</code></pre>
+          </div>
+          <p>Check the coldest case first. If you test <code>temp &lt;= 60</code> before <code>temp &lt;= 40</code>, a freezing day matches the jacket message and never reaches the coat.</p>
+        </section>
+
+        <section class="lesson" id="loops">
+          <p class="kicker">05</p>
+          <h2>for and while</h2>
+          <p><code>for</code> walks through a sequence. <code>range(1, 11)</code> is the numbers 1 through 10. The stop number is not included. <code>while</code> repeats as long as its test stays true. Something inside the loop has to change, or it never ends.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">print("Seven times table")
+for n in range(1, 11):
+    print(n, "x 7 =", n * 7)</code></pre>
+          </div>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">count = 5
+while count &gt; 0:
+    print(count)
+    count = count - 1
+print("Go!")</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="lists">
+          <p class="kicker">06</p>
+          <h2>Lists</h2>
+          <p>A list keeps several values in order. The first index is <strong>0</strong>, not 1. <code>len(scores)</code> tells you how many items are in the list. <code>append</code> adds one item at the end.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">scores = [8, 10, 7, 9]
+print(scores[0])
+scores[2] = 6
+
+total = 0
+for score in scores:
+    total = total + score
+
+average = total / len(scores)
+print("Total:", total)
+print("Average:", average)
+
+scores.append(10)
+print("After one more score:", scores)</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="functions">
+          <p class="kicker">07</p>
+          <h2>Functions</h2>
+          <p>A function is a named recipe. <code>def</code> starts it. Parameters are the inputs in the parentheses. <code>return</code> sends a value back to the line that called the function. Calling a function does not run it until you write its name.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">Python</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="python">def rectangle_area(width, height):
+    return width * height
+
+def greeting(name):
+    return "Hello, " + name + "!"
+
+print(rectangle_area(5, 3))
+print(greeting("Sam"))</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="practice">
+          <p class="kicker">08</p>
+          <h2>Practice exercises</h2>
+          <p>Try each one in Thonny before you open the hint. The solutions are complete programs. Yours can use different names and messages as long as the behavior matches.</p>
+
+          <article class="exercise" id="ex-1">
+            <span class="badge">Exercise 1 · Easy</span>
+            <h3>Name card</h3>
+            <p>Make two variables, one for your name and one for your favorite game. Print both on their own lines, with a label such as <code>Name:</code>.</p>
+            <div class="exercise-actions">
+              <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="hint-1">Hint</button>
+              <button class="toggle-btn toggle-solution" type="button" aria-expanded="false" aria-controls="sol-1">Show solution</button>
+            </div>
+            <div id="hint-1" class="fold" hidden>
+              <p>Store the words in variables with quotes. <code>print</code> can take a label and a variable separated by a comma.</p>
+            </div>
+            <div id="sol-1" class="fold" hidden>
+              <div class="codebox">
+                <div class="codebox-bar">
+                  <span class="codebox-lang">Python</span>
+                  <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code data-lang="python">name = "Sam"
+game = "platformers"
+print("Name:", name)
+print("Favorite game:", game)</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="exercise" id="ex-2">
+            <span class="badge">Exercise 2 · Easy</span>
+            <h3>Greeting machine</h3>
+            <p>Ask for a name with <code>input</code>. Print a hello message that includes the name they typed.</p>
+            <div class="exercise-actions">
+              <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="hint-2">Hint</button>
+              <button class="toggle-btn toggle-solution" type="button" aria-expanded="false" aria-controls="sol-2">Show solution</button>
+            </div>
+            <div id="hint-2" class="fold" hidden>
+              <p><code>input</code> returns text. Save it in a variable, then join it to other text with <code>+</code>.</p>
+            </div>
+            <div id="sol-2" class="fold" hidden>
+              <div class="codebox">
+                <div class="codebox-bar">
+                  <span class="codebox-lang">Python</span>
+                  <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code data-lang="python">name = input("What is your name? ")
+print("Hello, " + name + "!")
+print("Welcome to Coding Hub.")</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="exercise" id="ex-3">
+            <span class="badge medium">Exercise 3 · Medium</span>
+            <h3>Jacket or t-shirt</h3>
+            <p>Ask for a temperature in Fahrenheit as a whole number. Print <code>Wear a heavy coat.</code> at 40 or below, <code>Bring a jacket.</code> at 60 or below, and <code>A t-shirt is fine.</code> when it is warmer.</p>
+            <div class="exercise-actions">
+              <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="hint-3">Hint</button>
+              <button class="toggle-btn toggle-solution" type="button" aria-expanded="false" aria-controls="sol-3">Show solution</button>
+            </div>
+            <div id="hint-3" class="fold" hidden>
+              <p>Wrap <code>input</code> in <code>int()</code>. Test the coldest case first, then use <code>elif</code>, then <code>else</code>.</p>
+            </div>
+            <div id="sol-3" class="fold" hidden>
+              <div class="codebox">
+                <div class="codebox-bar">
+                  <span class="codebox-lang">Python</span>
+                  <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code data-lang="python">temp = int(input("What is the temperature in F? "))
+
+if temp &lt;= 40:
+    print("Wear a heavy coat.")
+elif temp &lt;= 60:
+    print("Bring a jacket.")
+else:
+    print("A t-shirt is fine.")</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="exercise" id="ex-4">
+            <span class="badge medium">Exercise 4 · Medium</span>
+            <h3>Countdown</h3>
+            <p>Use a <code>while</code> loop to print <code>5</code>, <code>4</code>, <code>3</code>, <code>2</code>, and <code>1</code>, then print <code>Launch!</code> after the loop.</p>
+            <div class="exercise-actions">
+              <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="hint-4">Hint</button>
+              <button class="toggle-btn toggle-solution" type="button" aria-expanded="false" aria-controls="sol-4">Show solution</button>
+            </div>
+            <div id="hint-4" class="fold" hidden>
+              <p>Start a counter at 5. Inside the loop, print it, then subtract 1. Stop when the counter is no longer greater than 0.</p>
+            </div>
+            <div id="sol-4" class="fold" hidden>
+              <div class="codebox">
+                <div class="codebox-bar">
+                  <span class="codebox-lang">Python</span>
+                  <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code data-lang="python">count = 5
+while count &gt; 0:
+    print(count)
+    count = count - 1
+print("Launch!")</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="exercise" id="ex-5">
+            <span class="badge medium">Exercise 5 · Medium</span>
+            <h3>Class scores</h3>
+            <p>Store the scores <code>7, 9, 8, 10, 6</code> in a list. Loop through them to find the total, then print the total and the average.</p>
+            <div class="exercise-actions">
+              <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="hint-5">Hint</button>
+              <button class="toggle-btn toggle-solution" type="button" aria-expanded="false" aria-controls="sol-5">Show solution</button>
+            </div>
+            <div id="hint-5" class="fold" hidden>
+              <p>Start <code>total</code> at 0 and add each score. Divide the total by <code>len(scores)</code>.</p>
+            </div>
+            <div id="sol-5" class="fold" hidden>
+              <div class="codebox">
+                <div class="codebox-bar">
+                  <span class="codebox-lang">Python</span>
+                  <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code data-lang="python">scores = [7, 9, 8, 10, 6]
+total = 0
+
+for score in scores:
+    total = total + score
+
+average = total / len(scores)
+print("Total:", total)
+print("Average:", average)</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="exercise" id="ex-6">
+            <span class="badge hard">Exercise 6 · Harder</span>
+            <h3>Area function</h3>
+            <p>Write a function <code>rectangle_area(width, height)</code> that <strong>returns</strong> the area. Ask the user for a width and a height, call your function, and print the result.</p>
+            <div class="exercise-actions">
+              <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="hint-6">Hint</button>
+              <button class="toggle-btn toggle-solution" type="button" aria-expanded="false" aria-controls="sol-6">Show solution</button>
+            </div>
+            <div id="hint-6" class="fold" hidden>
+              <p><code>def</code> starts the function and <code>return</code> sends the answer back. Convert both inputs with <code>int()</code> before you call it.</p>
+            </div>
+            <div id="sol-6" class="fold" hidden>
+              <div class="codebox">
+                <div class="codebox-bar">
+                  <span class="codebox-lang">Python</span>
+                  <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code data-lang="python">def rectangle_area(width, height):
+    return width * height
+
+w = int(input("Width: "))
+h = int(input("Height: "))
+print("Area:", rectangle_area(w, h))</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="exercise" id="ex-7">
+            <span class="badge hard">Exercise 7 · Challenge</span>
+            <h3>FizzBuzz to 20</h3>
+            <p>Print the numbers from 1 to 20. If a number is divisible by 3, print <code>Fizz</code> instead. If it is divisible by 5, print <code>Buzz</code>. If it is divisible by both, print <code>FizzBuzz</code>. Write a function that returns the label for one number, then call it from a loop.</p>
+            <div class="exercise-actions">
+              <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="hint-7">Hint</button>
+              <button class="toggle-btn toggle-solution" type="button" aria-expanded="false" aria-controls="sol-7">Show solution</button>
+            </div>
+            <div id="hint-7" class="fold" hidden>
+              <p><code>n % 3 == 0</code> means 3 divides <code>n</code> evenly. Check the "both" case first. <code>range(1, 21)</code> stops before 21.</p>
+            </div>
+            <div id="sol-7" class="fold" hidden>
+              <div class="codebox">
+                <div class="codebox-bar">
+                  <span class="codebox-lang">Python</span>
+                  <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+                </div>
+                <pre><code data-lang="python">def label(n):
+    if n % 3 == 0 and n % 5 == 0:
+        return "FizzBuzz"
+    elif n % 3 == 0:
+        return "Fizz"
+    elif n % 5 == 0:
+        return "Buzz"
+    else:
+        return str(n)
+
+for n in range(1, 21):
+    print(label(n))</code></pre>
+              </div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Run these programs in Thonny or IDLE. Open a hint only after you have tried the exercise.</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="p5js.html">p5.js</a>
+        <a href="arduino.html">Arduino</a>
+        <a href="python.html">Python</a>
+        <a href="makecode-mario.html">Mario Game</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

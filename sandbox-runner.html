@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sketch runner</title>
+  <style>
+    html, body { margin: 0; background: #10192b; color: #d7e3f2; font-family: sans-serif; }
+    #status { margin: 0; padding: 10px 12px; font-size: 14px; }
+    canvas { display: block; }
+  </style>
+  <script>
+    window.DeviceMotionEvent = undefined;
+    window.DeviceOrientationEvent = undefined;
+  </script>
+  <script src="js/vendor/p5.min.js"></script>
+</head>
+<body>
+  <p id="status">Waiting for a sketch…</p>
+  <script src="js/sandbox-runner.js"></script>
+</body>
+</html>

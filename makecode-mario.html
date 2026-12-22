@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MakeCode Mario Platformer · Coding Hub</title>
+  <meta name="description" content="A step-by-step Grade 8–9 tutorial for a Mario-style platformer in Microsoft MakeCode Arcade, with blocks and JavaScript.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="track-mario">
+  <header class="site-header">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Coding Hub</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Open menu</span>
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="nav-links" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="p5js.html">p5.js</a>
+        <a href="arduino.html">Arduino</a>
+        <a href="python.html">Python</a>
+        <a href="makecode-mario.html" aria-current="page">Mario Game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap" tabindex="-1">
+    <header class="page-hero">
+      <p class="eyebrow">Track 4 · MakeCode Arcade</p>
+      <h1>Super Mario Bros–style platformer</h1>
+      <p class="lede">Build your own side-scrolling platformer in <a href="https://arcade.makecode.com" target="_blank" rel="noopener noreferrer">MakeCode Arcade</a>. You will run, jump, collect coins, stomp enemies, and clear two levels. This is your game, with your tile art. It is not Nintendo's game, and you do not need their files.</p>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <a href="#before">Before you start</a>
+        <a href="#step-1">1. Move</a>
+        <a href="#step-2">2. Tilemap</a>
+        <a href="#step-3">3. Jump</a>
+        <a href="#step-4">4. Coins</a>
+        <a href="#step-5">5. Enemies</a>
+        <a href="#step-6">6. Camera</a>
+        <a href="#step-7">7. Levels</a>
+        <a href="#checkpoint">Full script</a>
+        <a href="#troubleshoot">Fixes</a>
+      </nav>
+
+      <div class="lessons">
+        <section class="lesson" id="before">
+          <p class="kicker">Start here</p>
+          <h2>Before you start</h2>
+          <ol class="blocks">
+            <li>Open <a href="https://arcade.makecode.com" target="_blank" rel="noopener noreferrer">arcade.makecode.com</a> and choose <strong>New Project</strong>.</li>
+            <li>Name it <strong>Mario Platformer</strong>.</li>
+            <li>The simulator is the small game screen. The blocks are in the middle. The drawers (Sprites, Controller, Scene, Info, Music) are the colored menus.</li>
+            <li>The <strong>JavaScript</strong> button at the top switches from blocks to code. Your work stays when you switch. Use blocks first. Paste JavaScript only when that step says you can.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Drawer</th><th>You use it for</th></tr></thead>
+              <tbody>
+                <tr><td>Sprites</td><td>Create the player and enemies, set speed and gravity</td></tr>
+                <tr><td>Controller</td><td>Arrow keys and the A button</td></tr>
+                <tr><td>Scene</td><td>Tilemap, walls, camera, overlapping a tile</td></tr>
+                <tr><td>Info</td><td>Score and lives</td></tr>
+                <tr><td>Music</td><td>Jump, coin, and stomp sounds</td></tr>
+                <tr><td>Logic</td><td><code>if</code> tests</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="callout note">
+            <p class="callout-title">Simulator controls</p>
+            <p>Click the game screen first. Arrow keys move. The <strong>A</strong> button is the <strong>Z</strong> key. You can also click the A button under the simulator.</p>
+          </aside>
+          <p>In JavaScript, rename the sprite variable from <code>mySprite</code> to <code>player</code> so it matches this tutorial. In Blocks, click the variable dropdown and choose <strong>Rename variable</strong>.</p>
+        </section>
+
+        <section class="lesson" id="step-1">
+          <p class="kicker">Step 1</p>
+          <h2>Project, player, and left/right movement</h2>
+          <p>The player is a sprite: a picture with a position and a kind. <code>SpriteKind.Player</code> is the kind later events will look for. Movement is horizontal only. Vertical speed stays 0 so jumping can be its own button in step 3.</p>
+          <h3>Blocks</h3>
+          <ol class="blocks">
+            <li>From <span class="drawer">Scene</span>, drag out <code class="mk">set background color to</code> and pick a light blue.</li>
+            <li>From <span class="drawer">Sprites</span>, drag out <code class="mk">set mySprite to sprite of kind Player</code>.</li>
+            <li>Click the gray square and draw a 16×16 character: red hat, face, blue body, brown shoes. Or skip the drawing and paste the JavaScript below. MakeCode will keep the picture.</li>
+            <li>Rename <code>mySprite</code> to <code>player</code>.</li>
+            <li>From <span class="drawer">Controller</span>, drag out <code class="mk">move player with buttons</code>. Set <strong>vx</strong> to <strong>100</strong> and <strong>vy</strong> to <strong>0</strong>.</li>
+          </ol>
+          <p>Press the simulator. Left and right should walk. Up and down should do nothing. That is what <strong>vy 0</strong> means.</p>
+          <h3>JavaScript</h3>
+          <p>This is a complete starting script. If you paste it, switch to JavaScript, select all, paste, and switch back to Blocks to see the result.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">scene.setBackgroundColor(9)
+let player = sprites.create(img`
+    . . . . . . . . . . . . . . . .
+    . . . . . 2 2 2 2 2 . . . . . .
+    . . . . 2 2 2 2 2 2 2 2 . . . .
+    . . . . d d d f f d d d . . . .
+    . . . d d d d d d d d d d . . .
+    . . . d d d f f d f f d d . . .
+    . . . . f f d d d d f f . . . .
+    . . . . . . 2 2 2 2 . . . . . .
+    . . . . 2 2 2 2 2 2 2 2 . . . .
+    . . . 2 2 2 2 2 2 2 2 2 2 . . .
+    . . . 2 2 8 2 2 2 2 2 8 2 . . .
+    . . . 2 2 2 8 8 8 8 8 2 2 . . .
+    . . . . 2 2 8 8 8 8 2 2 . . . .
+    . . . . . 8 8 . . 8 8 . . . . .
+    . . . . e e e . . e e e . . . .
+    . . . e e e e . . e e e e . . .
+`, SpriteKind.Player)
+controller.moveSprite(player, 100, 0)</code></pre>
+          </div>
+          <aside class="callout tip">
+            <p class="callout-title">What the numbers mean</p>
+            <p><code>100</code> is the run speed in pixels per second. Try 60 for a slow walk and 140 for a fast one. Leave the second number at 0.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="step-2">
+          <p class="kicker">Step 2</p>
+          <h2>Build the tilemap</h2>
+          <p>A tilemap is a grid of square pictures. The game screen shows about 10 tiles across and 7 down, so a bigger map can scroll later. Tiles marked as <strong>walls</strong> are solid. Mario stands on them. Coins and the flag are not walls, so he can overlap them.</p>
+          <h3>Blocks</h3>
+          <ol class="blocks">
+            <li>From <span class="drawer">Scene</span>, drag out <code class="mk">set tilemap to</code>.</li>
+            <li>Click the map thumbnail. Set the size to <strong>20 columns</strong> by <strong>12 rows</strong>. MakeCode names this map <code>level1</code>.</li>
+            <li>Draw these tiles. In the tile editor, give them these names if you can (Assets panel, or the name under the picture): <code>coin</code>, <code>question</code>, <code>used</code>, <code>flag</code>, <code>lava</code>.</li>
+            <li>Select each solid tile and turn <strong>Walls</strong> on (the wall brush in the tilemap editor). Coins and the flag stay <strong>off</strong>.</li>
+          </ol>
+          <div class="pair">
+            <div class="panel">
+              <h3>Draw these tiles</h3>
+              <ul>
+                <li><strong>Ground:</strong> green top, brown bottom. Wall on.</li>
+                <li><strong>Brick:</strong> orange square with dark lines. Wall on.</li>
+                <li><strong>Question:</strong> yellow square with a <code>?</code>. Wall on. Name it <code>question</code>.</li>
+                <li><strong>Used:</strong> a plain brown square. Wall on. Name it <code>used</code>.</li>
+                <li><strong>Coin:</strong> a yellow circle. Wall off. Name it <code>coin</code>.</li>
+                <li><strong>Flag:</strong> a green flag on a pole. Wall off. Name it <code>flag</code>.</li>
+                <li><strong>Lava:</strong> red and orange. Wall on. Name it <code>lava</code>.</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3>It does not have to be perfect</h3>
+              <p>Same colors and a clear shape are enough. You can redraw a tile later. The names matter more than the pixels, because the code in later steps looks up <code>coin</code>, <code>question</code>, <code>used</code>, <code>flag</code>, and <code>lava</code>.</p>
+            </div>
+          </div>
+          <h3>Paint level 1</h3>
+          <p>Columns and rows start at 0, just like p5.js coordinates. The left-most column is column 0. The top row is row 0.</p>
+          <pre class="map">          1111111111
+01234567890123456789
+....................
+....................
+....................
+....................
+....................
+....................
+.....o..............
+....====............
+........?...........
+...oo..........o..F.
+############..######
+############LL######</pre>
+          <ul class="legend">
+            <li># ground wall</li>
+            <li>= brick wall</li>
+            <li>? question wall</li>
+            <li>o coin, not a wall</li>
+            <li>L lava wall</li>
+            <li>F flag, not a wall</li>
+            <li>. empty</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>What</th><th>Column</th><th>Row</th><th>Wall?</th></tr></thead>
+              <tbody>
+                <tr><td>Ground</td><td>0–19, except the pit</td><td>10 and 11</td><td>Yes</td></tr>
+                <tr><td>Pit (erase the tile)</td><td>12 and 13</td><td>10</td><td>No tile</td></tr>
+                <tr><td>Lava</td><td>12 and 13</td><td>11</td><td>Yes</td></tr>
+                <tr><td>Brick platform</td><td>4–7</td><td>7</td><td>Yes</td></tr>
+                <tr><td>Question block</td><td>8</td><td>8</td><td>Yes</td></tr>
+                <tr><td>Coins</td><td>3, 4, and 15</td><td>9</td><td>No</td></tr>
+                <tr><td>Coin above the platform</td><td>5</td><td>6</td><td>No</td></tr>
+                <tr><td>Flag</td><td>18</td><td>9</td><td>No</td></tr>
+                <tr><td>Player start (code places him)</td><td>1</td><td>9</td><td>Not a tile</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>JavaScript</h3>
+          <p>Add this line. Then click the little map in that line to open the same editor. If your project already has the block from above, do not add a second tilemap.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">tiles.setCurrentTilemap(tilemap`level1`)</code></pre>
+          </div>
+          <aside class="callout warn">
+            <p class="callout-title">Do not skip the walls</p>
+            <p>If the ground is not marked as a wall, Mario will fall through it in the next step. Coins must not be walls, or he cannot walk through them to pick them up.</p>
+          </aside>
+          <p>If Mario walks off the right side of the screen, that is expected. Step 6 makes the camera follow him. Keep testing the left side of the map until then, or add the one camera block from step 6 early.</p>
+        </section>
+
+        <section class="lesson" id="step-3">
+          <p class="kicker">Step 3</p>
+          <h2>Gravity and jumping</h2>
+          <p>Positive <code>y</code> points down, same as p5.js. <code>ay</code> is vertical acceleration. A positive <code>ay</code> speeds Mario downward, which is gravity. A jump sets <code>vy</code> to a negative number so he moves up. Gravity then slows him and pulls him back down.</p>
+          <p>The <code>if</code> is what stops infinite air-jumping. He may only jump when his feet are hitting a wall.</p>
+          <h3>Blocks</h3>
+          <ol class="blocks">
+            <li>From <span class="drawer">Sprites</span>, drag out <code class="mk">set player x to 0</code>. Open the dropdown and choose <strong>ay (acceleration y)</strong>. Set it to <strong>500</strong>.</li>
+            <li>From <span class="drawer">Controller</span>, drag out <code class="mk">on A button pressed</code>.</li>
+            <li>Inside it, add a <span class="drawer">Logic</span> <code class="mk">if</code>.</li>
+            <li>Replace <code>true</code> with <span class="drawer">Scene</span> <code class="mk">is player hitting wall</code> and choose <strong>bottom</strong>.</li>
+            <li>Inside the <code>if</code>, set <strong>vy (velocity y)</strong> of <code>player</code> to <strong>-210</strong>.</li>
+            <li>Still inside the <code>if</code>, from <span class="drawer">Music</span> add <code class="mk">play sound jump up until done</code>.</li>
+          </ol>
+          <p>Test on the ground. Mario should land, jump, and not jump again until he lands. Jump onto the brick platform. If he falls through the floor, go back and mark the ground as a wall.</p>
+          <h3>JavaScript</h3>
+          <p>Add this under the movement lines. Do not delete the sprite or the tilemap.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">player.ay = 500
+controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (player.isHittingTile(CollisionDirection.Bottom)) {
+        player.vy = -210
+        music.jumpUp.play()
+    }
+})</code></pre>
+          </div>
+          <aside class="callout tip">
+            <p class="callout-title">Tune the jump</p>
+            <p><code>500</code> is how heavy he feels. A bigger <code>ay</code> pulls harder. <code>-210</code> is the jump speed. More negative means a higher jump. Change one number at a time.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="step-4">
+          <p class="kicker">Step 4</p>
+          <h2>Coins, question blocks, and score</h2>
+          <p>Coins are tiles, not a growing list of sprites. When the player overlaps a coin tile, replace that tile with the blank tile MakeCode already has (<code>transparency16</code>), add 1 to the score, and play a sound. Changing the tile immediately stops the score from climbing forever while he stands there.</p>
+          <p>A question block is a wall he bumps from below. <code>vy &lt; 0</code> means he is moving upward. Only then do you turn the question tile into the used tile and add 5 points.</p>
+          <h3>Blocks</h3>
+          <ol class="blocks">
+            <li>From <span class="drawer">Info</span>, add <code class="mk">set score to 0</code> in <code class="mk">on start</code>.</li>
+            <li>From <span class="drawer">Scene</span>, add <code class="mk">on sprite of kind Player overlaps tile at location</code> and choose your <strong>coin</strong> tile.</li>
+            <li>Inside it: <code class="mk">set tile at location to</code> the blank tile, then <code class="mk">change score by 1</code>, then <code class="mk">play sound ba ding until done</code>.</li>
+            <li>Add a second overlap for the <strong>question</strong> tile. Inside, <code class="mk">if player vy &lt; 0</code>. Inside that <code>if</code>: set the tile at location to <strong>used</strong>, set wall at that location <strong>on</strong>, change score by <strong>5</strong>, and play <strong>power up</strong>.</li>
+          </ol>
+          <h3>JavaScript</h3>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">info.setScore(0)
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`coin`, function (sprite, location) {
+    tiles.setTileAt(location, assets.tile`transparency16`)
+    info.changeScoreBy(1)
+    music.baDing.play()
+})
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`question`, function (sprite, location) {
+    if (sprite.vy &lt; 0) {
+        tiles.setTileAt(location, assets.tile`used`)
+        tiles.setWallAt(location, true)
+        info.changeScoreBy(5)
+        music.powerUp.play()
+    }
+})</code></pre>
+          </div>
+          <aside class="callout warn">
+            <p class="callout-title">If the names do not match</p>
+            <p>Switch to JavaScript and read the name inside <code>assets.tile`...`</code> after you pick the tile in Blocks. Use that name. Only the name changes. A wrong name will not compile.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="step-5">
+          <p class="kicker">Step 5</p>
+          <h2>Enemies: patrol, stomp, or lose a life</h2>
+          <p>An enemy is a sprite of kind <code>Enemy</code>. Give it gravity and a sideways speed, and turn on bounce-on-wall so it turns around at a wall or at the edge of the map. Place it on solid ground, not beside the pit, unless you want it to walk into the lava.</p>
+          <p>On a touch: if Mario is <strong>falling</strong> (<code>vy &gt; 0</code>) and his center is <strong>above</strong> the enemy's center, it is a stomp. Destroy the enemy, bounce Mario up, and add 10 points. Any other touch costs a life. A variable named <code>invincible</code> stops one bump from draining every life, because overlap runs many times a second.</p>
+          <h3>Blocks</h3>
+          <ol class="blocks">
+            <li>Make a variable <code>invincible</code> and set it to <code>false</code> in <code class="mk">on start</code>.</li>
+            <li>From <span class="drawer">Info</span>, <code class="mk">set life to 3</code>.</li>
+            <li>Create a sprite of kind <strong>Enemy</strong>. You can paste the picture from the JavaScript, or draw a brown round enemy with feet.</li>
+            <li>Set the enemy <strong>ay</strong> to <strong>500</strong> and <strong>vx</strong> to <strong>40</strong>. Turn <code class="mk">set bounce on wall</code> <strong>on</strong>.</li>
+            <li>From <span class="drawer">Scene</span>, <code class="mk">place enemy on tile column 9 row 9</code>.</li>
+            <li>Duplicate those blocks for a second enemy if you want, and place it on column <strong>16</strong>, row <strong>9</strong>.</li>
+            <li>From <span class="drawer">Sprites</span>, <code class="mk">on sprite of kind Player overlaps otherSprite of kind Enemy</code>.</li>
+            <li>Inside, <code class="mk">if sprite vy &gt; 0</code>, and inside that, <code class="mk">if sprite y &lt; otherSprite y</code>. In the true branch: destroy <code>otherSprite</code>, set <code>sprite vy</code> to <strong>-140</strong>, change score by 10, play <strong>thump</strong>.</li>
+            <li>In the else branch: if <code>invincible</code> is false, set it true, change life by <strong>-1</strong>, play <strong>power down</strong>, place the player back on column <strong>1</strong> row <strong>9</strong>, <code class="mk">pause 600 ms</code>, then set <code>invincible</code> to false.</li>
+            <li>From <span class="drawer">Scene</span>, overlap the <strong>lava</strong> tile and use the same hurt steps. You can duplicate those blocks, or call a <code>loseLife</code> function if you have made functions in MakeCode before.</li>
+            <li>From <span class="drawer">Info</span>, <code class="mk">on life zero</code> → <span class="drawer">Game</span> <code class="mk">game over LOSE</code>.</li>
+          </ol>
+          <h3>JavaScript</h3>
+          <p>Add the variable next to your other <code>let</code> lines, then add the events anywhere after <code>player</code> exists. <code>function</code> blocks can sit at the bottom. MakeCode allows that.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">let invincible = false
+info.setLife(3)
+spawnEnemy(9, 9)
+
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
+    if (sprite.vy &gt; 0) {
+        if (sprite.y &lt; otherSprite.y) {
+            otherSprite.destroy()
+            sprite.vy = -140
+            info.changeScoreBy(10)
+            music.thump.play()
+        } else {
+            loseLife(sprite)
+        }
+    } else {
+        loseLife(sprite)
+    }
+})
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`lava`, function (sprite, location) {
+    loseLife(sprite)
+})
+
+info.onLifeZero(function () {
+    game.gameOver(false)
+})
+
+function spawnEnemy(col, row) {
+    let enemy = sprites.create(img`
+        . . . . . . . . . . . . . . . .
+        . . . . . . . . . . . . . . . .
+        . . . . . e e e e e e . . . . .
+        . . . e e e e e e e e e e . . .
+        . . e e f f e e e e f f e e . .
+        . . e e f f e e e e f f e e . .
+        . . e e e e e e e e e e e e . .
+        . . e e e e e . . e e e e e . .
+        . . . e e e e e e e e e e . . .
+        . . . . e e e e e e e e . . . .
+        . . . . e e e . . e e e . . . .
+        . . . e e e e . . e e e e . . .
+        . . e e e e . . . . e e e e . .
+        . . . . . . . . . . . . . . . .
+        . . . . . . . . . . . . . . . .
+        . . . . . . . . . . . . . . . .
+    `, SpriteKind.Enemy)
+    enemy.ay = 500
+    enemy.vx = 40
+    enemy.setBounceOnWall(true)
+    tiles.placeOnTile(enemy, tiles.getTileLocation(col, row))
+}
+
+function loseLife(sprite) {
+    if (invincible == false) {
+        invincible = true
+        info.changeLifeBy(-1)
+        music.powerDown.play()
+        tiles.placeOnTile(sprite, tiles.getTileLocation(1, 9))
+        pause(600)
+        invincible = false
+    }
+}</code></pre>
+          </div>
+          <p>Stomp from above and the enemy should vanish. Walk into the side and you should lose one life, blink back to the start, and still have lives left. Drop in the pit and the lava should do the same.</p>
+        </section>
+
+        <section class="lesson" id="step-6">
+          <p class="kicker">Step 6</p>
+          <h2>Camera scrolling</h2>
+          <p>The screen is a window. <code>scene.cameraFollowSprite</code> keeps that window centered on Mario, so a wide level can scroll. The tilemap edges still act like walls, which is why enemies bounce at the ends.</p>
+          <h3>Blocks</h3>
+          <ol class="blocks">
+            <li>From <span class="drawer">Scene</span>, drag <code class="mk">camera follow sprite player</code> into <code class="mk">on start</code>.</li>
+            <li>Open the level 1 tilemap and change the width from 20 to <strong>32</strong>.</li>
+            <li>Extend the ground walls across the new columns. Move the flag to about column <strong>30</strong>, row <strong>9</strong>. Add a few more coins and one more brick platform on the new ground.</li>
+            <li>Walk right. The world should slide and Mario should stay near the middle of the screen.</li>
+          </ol>
+          <h3>JavaScript</h3>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">scene.cameraFollowSprite(player)</code></pre>
+          </div>
+          <p>Place this after the player is created. The extra columns are edited in the tilemap, not typed as numbers, unless you also move the flag by repainting it.</p>
+        </section>
+
+        <section class="lesson" id="step-7">
+          <p class="kicker">Step 7</p>
+          <h2>A second level, the flag, and game over</h2>
+          <p>The flag tile is the goal. Touching it loads the next tilemap. Touching a flag on the last level shows the win screen. Lives reaching 0 shows the lose screen. You already connected life-zero in step 5.</p>
+          <h3>Build level 2</h3>
+          <ol class="blocks">
+            <li>In the scene, add a <strong>second</strong> tilemap block only long enough to create the asset, or duplicate level 1 from the Assets panel and rename the copy <code>level2</code>. The JavaScript name must be <code>tilemap`level2`</code>.</li>
+            <li>Make it 20 by 12 or wider. Put wall ground on rows 10 and 11. Leave the start empty of coins: column <strong>1</strong>, row <strong>9</strong> must be a safe standing spot, not a flag and not lava.</li>
+            <li>Add at least three coins, one pit or lava strip, and a <strong>flag</strong> on the right. Reuse the same tile names.</li>
+          </ol>
+          <h3>Blocks for the flag</h3>
+          <ol class="blocks">
+            <li>Make a variable <code>level</code> and set it to <strong>1</strong> in <code class="mk">on start</code>. Make a variable <code>switching</code> set to <code>false</code>. It stops the flag from firing twice in one touch.</li>
+            <li>Add <code class="mk">on sprite of kind Player overlaps tile flag at location</code>.</li>
+            <li>If <code>switching</code> is true, do nothing. Otherwise set <code>switching</code> to true.</li>
+            <li>If <code>level</code> equals 1: set <code>level</code> to 2, <code class="mk">destroy all sprites of kind Enemy</code>, <code class="mk">set tilemap to level2</code>, place the player on column 1 row 9, spawn two new enemies (column 7 and column 14, both row 9), play <strong>magic wand</strong>, then set <code>switching</code> back to false.</li>
+            <li>Else: <code class="mk">game over WIN</code>.</li>
+          </ol>
+          <h3>JavaScript</h3>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">let level = 1
+let switching = false
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`flag`, function (sprite, location) {
+    if (switching == true) {
+        return
+    }
+    switching = true
+    if (level == 1) {
+        level = 2
+        sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
+        tiles.setCurrentTilemap(tilemap`level2`)
+        tiles.placeOnTile(sprite, tiles.getTileLocation(1, 9))
+        spawnEnemy(7, 9)
+        spawnEnemy(14, 9)
+        music.magicWand.play()
+        switching = false
+    } else {
+        game.gameOver(true)
+    }
+})</code></pre>
+          </div>
+          <p><code>return</code> leaves the function immediately. That is the "do nothing" branch. <code>spawnEnemy</code> is the function from step 5, so the new level gets new patrols after the old ones are destroyed. If you skip <code>destroy all sprites of kind Enemy</code>, the first enemies follow Mario into level 2.</p>
+          <aside class="callout tip">
+            <p class="callout-title">You finished the loop</p>
+            <p>Walk to the flag, clear level 2, and hit the second flag. You should see the win screen. Then play again and walk into an enemy until the lives run out. You should see the game-over screen.</p>
+          </aside>
+        </section>
+
+        <section class="lesson" id="checkpoint">
+          <p class="kicker">Checkpoint</p>
+          <h2>Full game script</h2>
+          <p>Use this to compare your JavaScript after the blocks are in place. It expects tilemaps named <code>level1</code> and <code>level2</code>, and tiles named <code>coin</code>, <code>question</code>, <code>used</code>, <code>flag</code>, and <code>lava</code>. The blank tile is <code>transparency16</code>. Paste only after those assets exist, or MakeCode will ask you to create the missing ones.</p>
+          <div class="codebox">
+            <div class="codebox-bar">
+              <span class="codebox-lang">MakeCode JavaScript</span>
+              <button class="copy-btn" type="button" aria-label="Copy code">Copy</button>
+            </div>
+            <pre><code data-lang="javascript">let level = 1
+let switching = false
+let invincible = false
+
+scene.setBackgroundColor(9)
+let player = sprites.create(img`
+    . . . . . . . . . . . . . . . .
+    . . . . . 2 2 2 2 2 . . . . . .
+    . . . . 2 2 2 2 2 2 2 2 . . . .
+    . . . . d d d f f d d d . . . .
+    . . . d d d d d d d d d d . . .
+    . . . d d d f f d f f d d . . .
+    . . . . f f d d d d f f . . . .
+    . . . . . . 2 2 2 2 . . . . . .
+    . . . . 2 2 2 2 2 2 2 2 . . . .
+    . . . 2 2 2 2 2 2 2 2 2 2 . . .
+    . . . 2 2 8 2 2 2 2 2 8 2 . . .
+    . . . 2 2 2 8 8 8 8 8 2 2 . . .
+    . . . . 2 2 8 8 8 8 2 2 . . . .
+    . . . . . 8 8 . . 8 8 . . . . .
+    . . . . e e e . . e e e . . . .
+    . . . e e e e . . e e e e . . .
+`, SpriteKind.Player)
+tiles.setCurrentTilemap(tilemap`level1`)
+controller.moveSprite(player, 100, 0)
+player.ay = 500
+scene.cameraFollowSprite(player)
+tiles.placeOnTile(player, tiles.getTileLocation(1, 9))
+info.setScore(0)
+info.setLife(3)
+spawnEnemy(9, 9)
+
+controller.A.onEvent(ControllerButtonEvent.Pressed, function () {
+    if (player.isHittingTile(CollisionDirection.Bottom)) {
+        player.vy = -210
+        music.jumpUp.play()
+    }
+})
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`coin`, function (sprite, location) {
+    tiles.setTileAt(location, assets.tile`transparency16`)
+    info.changeScoreBy(1)
+    music.baDing.play()
+})
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`question`, function (sprite, location) {
+    if (sprite.vy &lt; 0) {
+        tiles.setTileAt(location, assets.tile`used`)
+        tiles.setWallAt(location, true)
+        info.changeScoreBy(5)
+        music.powerUp.play()
+    }
+})
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`lava`, function (sprite, location) {
+    loseLife(sprite)
+})
+
+scene.onOverlapTile(SpriteKind.Player, assets.tile`flag`, function (sprite, location) {
+    if (switching == true) {
+        return
+    }
+    switching = true
+    if (level == 1) {
+        level = 2
+        sprites.destroyAllSpritesOfKind(SpriteKind.Enemy)
+        tiles.setCurrentTilemap(tilemap`level2`)
+        tiles.placeOnTile(sprite, tiles.getTileLocation(1, 9))
+        spawnEnemy(7, 9)
+        spawnEnemy(14, 9)
+        music.magicWand.play()
+        switching = false
+    } else {
+        game.gameOver(true)
+    }
+})
+
+sprites.onOverlap(SpriteKind.Player, SpriteKind.Enemy, function (sprite, otherSprite) {
+    if (sprite.vy &gt; 0) {
+        if (sprite.y &lt; otherSprite.y) {
+            otherSprite.destroy()
+            sprite.vy = -140
+            info.changeScoreBy(10)
+            music.thump.play()
+        } else {
+            loseLife(sprite)
+        }
+    } else {
+        loseLife(sprite)
+    }
+})
+
+info.onLifeZero(function () {
+    game.gameOver(false)
+})
+
+function spawnEnemy(col, row) {
+    let enemy = sprites.create(img`
+        . . . . . . . . . . . . . . . .
+        . . . . . . . . . . . . . . . .
+        . . . . . e e e e e e . . . . .
+        . . . e e e e e e e e e e . . .
+        . . e e f f e e e e f f e e . .
+        . . e e f f e e e e f f e e . .
+        . . e e e e e e e e e e e e . .
+        . . e e e e e . . e e e e e . .
+        . . . e e e e e e e e e e . . .
+        . . . . e e e e e e e e . . . .
+        . . . . e e e . . e e e . . . .
+        . . . e e e e . . e e e e . . .
+        . . e e e e . . . . e e e e . .
+        . . . . . . . . . . . . . . . .
+        . . . . . . . . . . . . . . . .
+        . . . . . . . . . . . . . . . .
+    `, SpriteKind.Enemy)
+    enemy.ay = 500
+    enemy.vx = 40
+    enemy.setBounceOnWall(true)
+    tiles.placeOnTile(enemy, tiles.getTileLocation(col, row))
+}
+
+function loseLife(sprite) {
+    if (invincible == false) {
+        invincible = true
+        info.changeLifeBy(-1)
+        music.powerDown.play()
+        tiles.placeOnTile(sprite, tiles.getTileLocation(1, 9))
+        pause(600)
+        invincible = false
+    }
+}</code></pre>
+          </div>
+        </section>
+
+        <section class="lesson" id="troubleshoot">
+          <p class="kicker">If it misbehaves</p>
+          <h2>Quick fixes</h2>
+          <ul class="checklist">
+            <li><strong>He falls through the floor.</strong> Ground tiles are not walls. Select the ground tile and turn the wall brush on. Repaint the floor.</li>
+            <li><strong>He never jumps.</strong> <code>vy</code> on <code>move sprite</code> must be 0, <code>ay</code> must be greater than 0, and the ground must be a wall. The A button is the Z key.</li>
+            <li><strong>He can fly.</strong> The jump is not inside <code>is hitting wall bottom</code>.</li>
+            <li><strong>The score climbs by itself.</strong> The coin tile is not being replaced with the blank tile.</li>
+            <li><strong>One touch removes every life.</strong> <code>invincible</code> is missing, or it is set back to false before the <code>pause</code>.</li>
+            <li><strong>The flag instantly wins the game.</strong> Level 2's start tile (column 1, row 9) is a flag, or <code>switching</code> never blocks the second call. On level 1 the flag should advance one level, not call <code>game over</code>.</li>
+            <li><strong>JavaScript says a tile is missing.</strong> Draw that tile and use the exact name from the Assets panel.</li>
+            <li><strong>Mario is stuck in the ground.</strong> Change the start row from 9 to 8 in <code>placeOnTile</code>.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Build the game in MakeCode Arcade. Blocks and JavaScript stay in sync when you switch views.</p>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="p5js.html">p5.js</a>
+        <a href="arduino.html">Arduino</a>
+        <a href="python.html">Python</a>
+        <a href="makecode-mario.html">Mario Game</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
